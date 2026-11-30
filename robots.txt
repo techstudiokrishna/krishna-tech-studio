@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://techstudiokrishna.github.io/krishna-tech-studio/sitemap.xml
