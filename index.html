@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1a">
+<meta name="description" content="KRISHNA TECH STUDIO builds professional websites, custom software, mobile applications and AI-powered digital solutions.">
+<title>KRISHNA TECH STUDIO | Turning Ideas Into Digital Reality</title>
+
+<style>
+:root {
+  --bg:#080d1a;
+  --panel:#101a2d;
+  --panel2:#14213a;
+  --text:#f4f7ff;
+  --muted:#a6b2c8;
+  --blue:#53a7ff;
+  --purple:#9b82ff;
+  --gold:#e8c477;
+  --line:rgba(255,255,255,.10);
+  --max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.65;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(92%,var(--max));margin:auto}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,13,26,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;
+  border:2px solid var(--gold);
+  color:var(--gold);font-size:23px;font-weight:900;
+  box-shadow:0 0 18px rgba(232,196,119,.18);
+}
+.brand-name{font-size:15px;font-weight:800;letter-spacing:1.1px}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:13px;color:#c8d2e4;transition:.2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang-btn,.menu-btn{
+  border:1px solid var(--line);background:var(--panel);
+  color:white;border-radius:9px;padding:9px 12px;
+}
+.menu-btn{display:none}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;padding:13px 20px;border-radius:10px;
+  font-weight:700;font-size:14px;transition:.25s;
+  border:1px solid transparent;
+}
+.btn-primary{
+  background:linear-gradient(110deg,#347fe7,#7965ed);
+  color:white;box-shadow:0 8px 25px rgba(65,112,225,.22);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(65,112,225,.35)}
+.btn-outline{border-color:rgba(232,196,119,.55);color:var(--gold)}
+.btn-outline:hover{background:rgba(232,196,119,.1)}
+.hero{
+  position:relative;overflow:hidden;padding:105px 0 90px;
+  background:
+  radial-gradient(ellipse at 85% 20%,rgba(81,112,255,.18),transparent 38%),
+  radial-gradient(ellipse at 10% 85%,rgba(144,92,255,.12),transparent 40%);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px}
+.eyebrow{
+  display:inline-block;color:var(--gold);
+  border:1px solid rgba(232,196,119,.3);
+  background:rgba(232,196,119,.06);
+  padding:7px 13px;border-radius:30px;font-size:12px;
+  letter-spacing:1.5px;font-weight:700;
+}
+h1{font-size:clamp(39px,5.4vw,67px);line-height:1.12;margin:23px 0}
+.gradient-text{
+  background:linear-gradient(100deg,#75baff,#b59aff,#edce8b);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-copy{max-width:590px;color:var(--muted);font-size:17px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.hero-note{margin-top:23px;color:#8492ab;font-size:12px}
+.hero-visual{
+  min-height:390px;border:1px solid rgba(126,161,255,.22);
+  border-radius:25px;position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#142644,#101326 70%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 25px 70px rgba(0,0,0,.3);
+}
+.hero-visual:before,.hero-visual:after{
+  content:"";position:absolute;border:1px solid rgba(108,166,255,.25);
+  border-radius:50%;width:330px;height:330px;
+}
+.hero-visual:after{width:250px;height:250px}
+.visual-center{
+  position:relative;z-index:2;text-align:center;
+  width:175px;height:175px;border-radius:50%;
+  display:grid;place-items:center;
+  border:2px solid var(--gold);
+  background:radial-gradient(circle,#20385b,#0b1223);
+  box-shadow:0 0 50px rgba(85,145,255,.25),inset 0 0 35px rgba(232,196,119,.08);
+}
+.visual-center strong{font-size:55px;color:var(--gold);line-height:1}
+.visual-center span{font-size:10px;letter-spacing:2px}
+.float-tag{
+  position:absolute;z-index:3;background:#172640;
+  border:1px solid var(--line);border-radius:12px;
+  padding:11px 14px;font-size:12px;color:#dce8ff;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.tag-one{top:18%;left:7%}.tag-two{top:20%;right:7%}
+.tag-three{bottom:17%;left:7%}.tag-four{bottom:15%;right:7%}
+section{padding:88px 0}
+.section-head{text-align:center;max-width:720px;margin:0 auto 45px}
+.kicker{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:clamp(29px,4vw,43px);line-height:1.2;margin:12px 0}
+.section-head p{color:var(--muted);font-size:15px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  padding:27px;border-radius:17px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,rgba(20,33,58,.95),rgba(13,22,39,.95));
+  transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(83,167,255,.5)}
+.card-icon{
+  width:49px;height:49px;border-radius:13px;
+  display:grid;place-items:center;font-size:23px;
+  background:rgba(83,167,255,.12);margin-bottom:18px;
+}
+.card h3{font-size:18px;margin-bottom:9px}
+.card p{font-size:13px;color:var(--muted)}
+.card .more{display:inline-block;margin-top:16px;color:var(--blue);font-size:12px;font-weight:700}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about-panel{
+  padding:32px;border-radius:20px;border:1px solid var(--line);
+  background:linear-gradient(140deg,#142543,#0d1425);
+}
+.about-panel h3{font-size:24px;margin-bottom:13px}
+.about-panel p{color:var(--muted);font-size:14px}
+.check-list{list-style:none;margin-top:22px;display:grid;gap:13px}
+.check-list li{font-size:14px;color:#d8e2f4}
+.check-list li:before{content:"✓";color:var(--gold);font-weight:bold;margin-right:11px}
+.about-copy p{color:var(--muted);margin:15px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
+.stat{padding:17px 10px;background:var(--panel);border-radius:12px;text-align:center;border:1px solid var(--line)}
+.stat strong{display:block;color:var(--gold);font-size:20px}
+.stat span{font-size:11px;color:var(--muted)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.project{
+  border:1px solid var(--line);border-radius:18px;
+  overflow:hidden;background:var(--panel);
+}
+.project-art{
+  height:205px;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 50% 30%,#25436d,#111a2c 70%);
+  overflow:hidden;
+}
+.project-art:before{
+  content:"";position:absolute;width:220px;height:220px;
+  border:1px solid rgba(126,180,255,.3);border-radius:50%;
+}
+.mock-window{
+  position:relative;z-index:1;width:72%;padding:13px;
+  border:1px solid rgba(255,255,255,.2);border-radius:10px;
+  background:rgba(7,13,25,.86);box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+.mock-top{height:7px;width:50%;background:#5a9dff;border-radius:5px;margin-bottom:13px}
+.mock-row{display:flex;gap:7px;margin:8px 0}
+.mock-box{height:36px;flex:1;background:#1d3455;border-radius:5px}
+.mock-line{height:7px;width:75%;background:#314766;border-radius:5px;margin:8px 0}
+.project-info{padding:23px}
+.project-info h3{font-size:19px;margin-bottom:7px}
+.project-info p{font-size:13px;color:var(--muted)}
+.project-label{
+  display:inline-block;margin-bottom:12px;padding:5px 9px;
+  border-radius:20px;font-size:10px;font-weight:800;
+  color:#9dcaff;background:rgba(83,167,255,.12);
+}
+.project-label.real{color:var(--gold);background:rgba(232,196,119,.12)}
+.project-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.project-tags span{font-size:10px;color:#bac9df;border:1px solid var(--line);padding:5px 8px;border-radius:20px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.process-step{padding:22px 17px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+.process-step b{color:var(--gold);font-size:12px;letter-spacing:1px}
+.process-step h3{font-size:16px;margin:10px 0}
+.process-step p{font-size:12px;color:var(--muted)}
+.cta{
+  border:1px solid rgba(83,167,255,.25);
+  border-radius:22px;padding:55px 25px;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(83,167,255,.18),transparent 65%),#101a2d;
+}
+.cta p{color:var(--muted);max-width:620px;margin:12px auto 25px}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px}
+.contact-info p{color:var(--muted);font-size:14px;margin:12px 0}
+.contact-detail{padding:15px 0;border-bottom:1px solid var(--line);font-size:14px}
+.contact-detail span{display:block;color:var(--muted);font-size:11px}
+.contact-form{
+  padding:27px;border-radius:18px;background:var(--panel);
+  border:1px solid var(--line);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;margin-bottom:7px;color:#d5dfef}
+.field input,.field textarea,.field select{
+  width:100%;padding:13px 14px;border-radius:9px;
+  background:#0a1221;color:white;border:1px solid #2a3b57;outline:none;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}
+.field textarea{min-height:110px;resize:vertical}
+.field select option{background:#101a2d}
+footer{border-top:1px solid var(--line);padding:30px 0}
+.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+footer p{font-size:12px;color:var(--muted)}
+.footer-links{display:flex;gap:17px;flex-wrap:wrap}
+.footer-links a{font-size:12px;color:var(--muted)}
+.reveal{animation:fadeUp .7s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){
+ .nav-links{gap:12px}.nav-links a{font-size:11px}
+ .hero-grid{gap:25px}.services-grid{grid-template-columns:repeat(2,1fr)}
+ .process-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+ .nav{min-height:68px}.brand-name{font-size:12px}.brand-mark{width:39px;height:39px}
+ .menu-btn{display:block}.nav-links{
+  display:none;position:absolute;top:68px;left:0;right:0;
+  padding:20px 5%;background:#0b1323;border-bottom:1px solid var(--line);
+  flex-direction:column;align-items:stretch;gap:0;
+ }
+ .nav-links.open{display:flex}.nav-links a{padding:12px 0;font-size:14px;border-bottom:1px solid var(--line)}
+ .nav-actions{gap:6px}.lang-btn{padding:8px}
+ .hero{padding:70px 0 55px}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+ .hero-visual{min-height:310px}.hero-copy{font-size:15px}
+ section{padding:65px 0}.services-grid,.portfolio-grid{grid-template-columns:1fr}
+ .process-grid{grid-template-columns:1fr 1fr}.form-row{grid-template-columns:1fr}
+ .footer-row{flex-direction:column;align-items:flex-start}
+ .float-tag{font-size:10px;padding:8px}.tag-one{left:3%}.tag-two{right:3%}
+}
+@media(max-width:380px){
+ .brand-sub{letter-spacing:1px}.process-grid{grid-template-columns:1fr}
+ .hero-buttons .btn{width:100%}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="KRISHNA TECH STUDIO Home">
+      <div class="brand-mark">K</div>
+      <div>
+        <div class="brand-name">KRISHNA TECH STUDIO</div>
+        <div class="brand-sub">DIGITAL INNOVATION</div>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" data-en="Home" data-hi="होम">Home</a>
+      <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
+      <a href="#services" data-en="Services" data-hi="सेवाएँ">Services</a>
+      <a href="#portfolio" data-en="Portfolio" data-hi="पोर्टफोलियो">Portfolio</a>
+      <a href="#process" data-en="Our Process" data-hi="हमारी प्रक्रिया">Our Process</a>
+      <a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="lang-btn" id="languageBtn" type="button">हिन्दी</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="reveal">
+   <span class="eyebrow" data-en="YOUR IDEAS. OUR TECHNOLOGY." data-hi="आपके विचार। हमारी टेक्नोलॉजी।">YOUR IDEAS. OUR TECHNOLOGY.</span>
+   <h1>
+    <span data-en="Turning Ideas Into" data-hi="आपके विचारों को">Turning Ideas Into</span>
+    <span class="gradient-text" data-en="Digital Reality." data-hi="डिजिटल हकीकत में।">Digital Reality.</span>
+   </h1>
+   <p class="hero-copy" data-en="We create modern websites, custom business software, mobile applications and AI-powered digital solutions that help businesses move forward." data-hi="हम आधुनिक वेबसाइट, कस्टम बिजनेस सॉफ्टवेयर, मोबाइल एप्लिकेशन और AI आधारित डिजिटल समाधान बनाते हैं, जो आपके बिजनेस को आगे बढ़ाने में मदद करते हैं।">
+   We create modern websites, custom business software, mobile applications and AI-powered digital solutions that help businesses move forward.
+   </p>
+   <div class="hero-buttons">
+    <a class="btn btn-primary" href="#contact" data-en="Start Your Project →" data-hi="अपना प्रोजेक्ट शुरू करें →">Start Your Project →</a>
+    <a class="btn btn-outline" href="#portfolio" data-en="Explore Our Work" data-hi="हमारा काम देखें">Explore Our Work</a>
+   </div>
+   <p class="hero-note" data-en="Thoughtful design · Practical technology · Business-focused solutions" data-hi="बेहतर डिजाइन · उपयोगी टेक्नोलॉजी · बिजनेस के लिए समाधान">Thoughtful design · Practical technology · Business-focused solutions</p>
+  </div>
+
+  <div class="hero-visual reveal" aria-label="Technology illustration">
+   <div class="float-tag tag-one">✦ Web Development</div>
+   <div class="float-tag tag-two">⌘ Custom Software</div>
+   <div class="float-tag tag-three">✧ AI Solutions</div>
+   <div class="float-tag tag-four">▣ Mobile Apps</div>
+   <div class="visual-center">
+    <div><strong>K</strong><br><span>TECH STUDIO</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="container about-grid">
+  <div class="about-copy">
+   <span class="kicker" data-en="WHO WE ARE" data-hi="हम कौन हैं">WHO WE ARE</span>
+   <h2 data-en="Technology built around your business." data-hi="आपके बिजनेस की जरूरत के अनुसार टेक्नोलॉजी।">Technology built around your business.</h2>
+   <p data-en="KRISHNA TECH STUDIO is a digital solutions studio focused on building useful, modern and tailored technology experiences for businesses and individuals." data-hi="KRISHNA TECH STUDIO एक डिजिटल सॉल्यूशन स्टूडियो है, जो व्यवसायों और लोगों के लिए आधुनिक, उपयोगी और जरूरत के अनुसार टेक्नोलॉजी समाधान तैयार करता है।">KRISHNA TECH STUDIO is a digital solutions studio focused on building useful, modern and tailored technology experiences for businesses and individuals.</p>
+   <p data-en="From a professional website to a custom business application, we focus on understanding the requirement first and then shaping the right solution." data-hi="एक प्रोफेशनल वेबसाइट से लेकर कस्टम बिजनेस एप्लिकेशन तक, हम पहले आपकी जरूरत समझते हैं और फिर उसके अनुसार सही समाधान तैयार करते हैं।">From a professional website to a custom business application, we focus on understanding the requirement first and then shaping the right solution.</p>
+   <a class="btn btn-outline" href="#contact" data-en="Discuss Your Idea" data-hi="अपना आइडिया बताएं">Discuss Your Idea</a>
+  </div>
+  <div class="about-panel">
+   <h3 data-en="Built for real-world needs." data-hi="वास्तविक जरूरतों के लिए निर्माण।">Built for real-world needs.</h3>
+   <p data-en="Every business is different. Our approach is to understand the workflow, identify the problem and build a solution that fits." data-hi="हर बिजनेस अलग होता है। हमारा तरीका है काम करने की प्रक्रिया समझना, समस्या पहचानना और उसके अनुसार समाधान बनाना।">Every business is different. Our approach is to understand the workflow, identify the problem and build a solution that fits.</p>
+   <ul class="check-list">
+    <li data-en="Solutions tailored to your requirements" data-hi="आपकी जरूरत के अनुसार समाधान">Solutions tailored to your requirements</li>
+    <li data-en="Responsive and user-friendly design" data-hi="मोबाइल-फ्रेंडली और आसान डिजाइन">Responsive and user-friendly design</li>
+    <li data-en="Clear communication and planning" data-hi="स्पष्ट बातचीत और योजना">Clear communication and planning</li>
+    <li data-en="Focus on practical business value" data-hi="बिजनेस के वास्तविक फायदे पर ध्यान">Focus on practical business value</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="container">
+  <div class="section-head">
+   <span class="kicker" data-en="WHAT WE DO" data-hi="हम क्या करते हैं">WHAT WE DO</span>
+   <h2 data-en="Our Services" data-hi="हमारी सेवाएँ">Our Services</h2>
+   <p data-en="Digital services designed to help you build, improve and grow your business." data-hi="आपके बिजनेस को बनाने, बेहतर करने और आगे बढ़ाने के लिए डिजिटल सेवाएँ।">Digital services designed to help you build, improve and grow your business.</p>
+  </div>
+  <div class="services-grid">
+   <article class="card">
+    <div class="card-icon">🌐</div>
+    <h3 data-en="Website Development" data-hi="वेबसाइट डेवलपमेंट">Website Development</h3>
+    <p data-en="Modern, responsive and professional websites for businesses, brands and personal projects." data-hi="बिजनेस, ब्रांड और व्यक्तिगत प्रोजेक्ट के लिए आधुनिक, मोबाइल-फ्रेंडली और प्रोफेशनल वेबसाइट।">Modern, responsive and professional websites for businesses, brands and personal projects.</p>
+    <a class="more" href="#contact" data-en="Discuss a website →" data-hi="वेबसाइट पर बात करें →">Discuss a website →</a>
+   </article>
+   <article class="card">
+    <div class="card-icon">⚙️</div>
+    <h3 data-en="Custom Software Development" data-hi="कस्टम सॉफ्टवेयर डेवलपमेंट">Custom Software Development</h3>
+    <p data-en="Business applications tailored to your workflow, such as inventory, billing, CRM and management systems." data-hi="आपके काम के अनुसार इन्वेंटरी, बिलिंग, CRM और मैनेजमेंट जैसे कस्टम बिजनेस सॉफ्टवेयर।">Business applications tailored to your workflow, such as inventory, billing, CRM and management systems.</p>
+    <a class="more" href="#contact" data-en="Build your software →" data-hi="अपना सॉफ्टवेयर बनवाएँ →">Build your software →</a>
+   </article>
+   <article class="card">
+    <div class="card-icon">📱</div>
+    <h3 data-en="Mobile Applications" data-hi="मोबाइल एप्लिकेशन">Mobile Applications</h3>
+    <p data-en="Mobile app concepts and applications designed around customer and business needs." data-hi="ग्राहकों और बिजनेस की जरूरत के अनुसार मोबाइल ऐप के डिजाइन और डेवलपमेंट समाधान।">Mobile app concepts and applications designed around customer and business needs.</p>
+    <a class="more" href="#contact" data-en="Discuss an app →" data-hi="ऐप पर बात करें →">Discuss an app →</a>
+   </article>
+   <article class="card">
+    <div class="card-icon">🛒</div>
+    <h3 data-en="E-commerce Websites" data-hi="ई-कॉमर्स वेबसाइट">E-commerce Websites</h3>
+    <p data-en="Online storefronts to present products, receive enquiries and support digital selling." data-hi="प्रोडक्ट दिखाने, इंक्वायरी प्राप्त करने और ऑनलाइन बिक्री में मदद करने वाली वेबसाइट।">Online storefronts to present products, receive enquiries and support digital selling.</p>
+    <a class="more" href="#contact" data-en="Plan your store →" data-hi="अपना स्टोर प्लान करें →">Plan your store →</a>
+   </article>
+   <article class="card">
+    <div class="card-icon">✨</div>
+    <h3 data-en="AI Solutions & Automation" data-hi="AI समाधान और ऑटोमेशन">AI Solutions & Automation</h3>
+    <p data-en="Practical AI-powered workflows and automation ideas to reduce repetitive work." data-hi="बार-बार होने वाले काम को आसान बनाने के लिए उपयोगी AI वर्कफ्लो और ऑटोमेशन।">Practical AI-powered workflows and automation ideas to reduce repetitive work.</p>
+    <a class="more" href="#contact" data-en="Explore AI solutions →" data-hi="AI समाधान जानें →">Explore AI solutions →</a>
+   </article>
+   <article class="card">
+    <div class="card-icon">🎬</div>
+    <h3 data-en="AI Images & Videos" data-hi="AI इमेज और वीडियो">AI Images & Videos</h3>
+    <p data-en="Creative AI visuals, promotional videos and digital content for brands and campaigns." data-hi="ब्रांड और प्रमोशन के लिए क्रिएटिव AI इमेज, वीडियो और डिजिटल कंटेंट।">Creative AI visuals, promotional videos and digital content for brands and campaigns.</p>
+    <a class="more" href="#contact" data-en="Create content →" data-hi="कंटेंट बनवाएँ →">Create content →</a>
+   </article>
+   <article class="card">
+    <div class="card-icon">🧠</div>
+    <h3 data-en="Prompt Engineering" data-hi="प्रॉम्प्ट इंजीनियरिंग">Prompt Engineering</h3>
+    <p data-en="Structured prompts and workflows to get more useful results from AI tools." data-hi="AI टूल्स से बेहतर परिणाम पाने के लिए व्यवस्थित प्रॉम्प्ट और वर्कफ्लो।">Structured prompts and workflows to get more useful results from AI tools.</p>
+    <a class="more" href="#contact" data-en="Discuss your workflow →" data-hi="अपनी जरूरत बताएं →">Discuss your workflow →</a>
+   </article>
+   <article class="card">
+    <div class="card-icon">📈</div>
+    <h3 data-en="Digital Business Solutions" data-hi="डिजिटल बिजनेस समाधान">Digital Business Solutions</h3>
+    <p data-en="Digital tools and solutions to improve how your business presents and manages its work." data-hi="आपके बिजनेस की ऑनलाइन पहचान और कामकाज को बेहतर बनाने वाले डिजिटल टूल और समाधान।">Digital tools and solutions to improve how your business presents and manages its work.</p>
+    <a class="more" href="#contact" data-en="Explore solutions →" data-hi="समाधान जानें →">Explore solutions →</a>
+   </article>
+   <article class="card">
+    <div class="card-icon">📣</div>
+    <h3 data-en="Digital Marketing & Growth" data-hi="डिजिटल मार्केटिंग और ग्रोथ">Digital Marketing & Growth</h3>
+    <p data-en="Digital campaign and content support to help businesses improve their online presence." data-hi="बिजनेस की ऑनलाइन पहचान बेहतर करने के लिए डिजिटल कैंपेन और कंटेंट सपोर्ट।">Digital campaign and content support to help businesses improve their online presence.</p>
+    <a class="more" href="#contact" data-en="Talk about growth →" data-hi="ग्रोथ पर बात करें →">Talk about growth →</a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="portfolio">
+ <div class="container">
+  <div class="section-head">
+   <span class="kicker" data-en="SELECTED WORK" data-hi="हमारे प्रोजेक्ट">SELECTED WORK</span>
+   <h2 data-en="Projects & Concepts" data-hi="प्रोजेक्ट और डेमो">Projects & Concepts</h2>
+   <p data-en="Explore a real software project and concept demonstrations created to showcase possible solutions. Demo concepts are clearly identified." data-hi="हमारा एक वास्तविक सॉफ्टवेयर प्रोजेक्ट और संभावित समाधानों को दिखाने वाले डेमो देखें। सभी डेमो को स्पष्ट रूप से चिह्नित किया गया है।">Explore a real software project and concept demonstrations created to showcase possible solutions. Demo concepts are clearly identified.</p>
+  </div>
+  <div class="portfolio-grid">
+   <article class="project">
+    <div class="project-art">
+     <div class="mock-window"><div class="mock-top"></div><div class="mock-row"><div class="mock-box"></div><div class="mock-box"></div><div class="mock-box"></div></div><div class="mock-line"></div><div class="mock-line"></div></div>
+    </div>
+    <div class="project-info">
+     <span class="project-label real">REAL PROJECT</span>
+     <h3>VYON PRO</h3>
+     <p data-en="A business stock and billing management software concept with inventory workflows, invoices, customer management and owner controls." data-hi="बिजनेस स्टॉक और बिलिंग मैनेजमेंट सॉफ्टवेयर, जिसमें इन्वेंटरी वर्कफ्लो, इनवॉइस, कस्टमर मैनेजमेंट और ओनर कंट्रोल शामिल हैं।">A business stock and billing management software concept with inventory workflows, invoices, customer management and owner controls.</p>
+     <div class="project-tags"><span>Stock In / Out</span><span>GST Billing</span><span>Invoices</span><span>Dashboard</span></div>
+    </div>
+   </article>
+   <article class="project">
+    <div class="project-art"><div class="mock-window"><div class="mock-top"></div><div class="mock-row"><div class="mock-box"></div><div class="mock-box"></div></div><div class="mock-line"></div><div class="mock-line"></div></div></div>
+    <div class="project-info">
+     <span class="project-label">DEMO CONCEPT</span>
+     <h3 data-en="Hospital Website Concept" data-hi="हॉस्पिटल वेबसाइट डेमो">Hospital Website Concept</h3>
+     <p data-en="A proposed hospital website layout to present departments, services, doctors and appointment enquiries." data-hi="डिपार्टमेंट, सेवाएँ, डॉक्टर और अपॉइंटमेंट इंक्वायरी दिखाने के लिए हॉस्पिटल वेबसाइट का प्रस्तावित डिजाइन।">A proposed hospital website layout to present departments, services, doctors and appointment enquiries.</p>
+     <div class="project-tags"><span>Website</span><span>Responsive Design</span><span>Enquiry</span></div>
+    </div>
+   </article>
+   <article class="project">
+    <div class="project-art"><div class="mock-window"><div class="mock-top"></div><div class="mock-row"><div class="mock-box"></div><div class="mock-box"></div><div class="mock-box"></div></div><div class="mock-line"></div><div class="mock-line"></div></div></div>
+    <div class="project-info">
+     <span class="project-label">DEMO CONCEPT</span>
+     <h3 data-en="Restaurant Website Concept" data-hi="रेस्टोरेंट वेबसाइट डेमो">Restaurant Website Concept</h3>
+     <p data-en="A sample restaurant website concept featuring a menu, food presentation, location and customer enquiries." data-hi="मेन्यू, फूड प्रेजेंटेशन, लोकेशन और ग्राहक इंक्वायरी वाला रेस्टोरेंट वेबसाइट डेमो।">A sample restaurant website concept featuring a menu, food presentation, location and customer enquiries.</p>
+     <div class="project-tags"><span>Menu</span><span>Gallery</span><span>Contact</span></div>
+    </div>
+   </article>
+   <article class="project">
+    <div class="project-art"><div class="mock-window"><div class="mock-top"></div><div class="mock-row"><div class="mock-box"></div><div class="mock-box"></div></div><div class="mock-line"></div><div class="mock-line"></div></div></div>
+    <div class="project-info">
+     <span class="project-label">DEMO CONCEPT</span>
+     <h3 data-en="Hotel Website Concept" data-hi="होटल वेबसाइट डेमो">Hotel Website Concept</h3>
+     <p data-en="A proposed hotel website design to present rooms, facilities, photographs and booking enquiries." data-hi="कमरे, सुविधाएँ, फोटो और बुकिंग इंक्वायरी दिखाने के लिए होटल वेबसाइट का प्रस्तावित डिजाइन।">A proposed hotel website design to present rooms, facilities, photographs and booking enquiries.</p>
+     <div class="project-tags"><span>Rooms</span><span>Gallery</span><span>Enquiry</span></div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="process">
+ <div class="container">
+  <div class="section-head">
+   <span class="kicker" data-en="HOW WE WORK" data-hi="हम कैसे काम करते हैं">HOW WE WORK</span>
+   <h2 data-en="A Clear & Collaborative Process" data-hi="एक स्पष्ट और सहयोगी प्रक्रिया">A Clear & Collaborative Process</h2>
+   <p data-en="A simple process that keeps your project focused and understandable." data-hi="एक आसान प्रक्रिया जो आपके प्रोजेक्ट को सही दिशा में रखती है।">A simple process that keeps your project focused and understandable.</p>
+  </div>
+  <div class="process-grid">
+   <div class="process-step"><b>01 / DISCOVER</b><h3 data-en="Understand" data-hi="जरूरत समझना">Understand</h3><p data-en="We discuss your idea, goals and requirements." data-hi="हम आपके आइडिया, लक्ष्य और जरूरतों पर बात करते हैं।">We discuss your idea, goals and requirements.</p></div>
+   <div class="process-step"><b>02 / PLAN</b><h3 data-en="Plan" data-hi="योजना बनाना">Plan</h3><p data-en="We define the scope, features and approach." data-hi="हम काम का दायरा, फीचर्स और तरीका तय करते हैं।">We define the scope, features and approach.</p></div>
+   <div class="process-step"><b>03 / CREATE</b><h3 data-en="Build" data-hi="तैयार करना">Build</h3><p data-en="We develop the agreed solution and review progress." data-hi="हम तय समाधान बनाते हैं और प्रगति की समीक्षा करते हैं।">We develop the agreed solution and review progress.</p></div>
+   <div class="process-step"><b>04 / DELIVER</b><h3 data-en="Test & Deliver" data-hi="टेस्ट और डिलीवरी">Test & Deliver</h3><p data-en="We test the work and prepare it for delivery." data-hi="हम काम की जाँच करके उसे डिलीवरी के लिए तैयार करते हैं।">We test the work and prepare it for delivery.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="cta">
+   <span class="kicker" data-en="HAVE AN IDEA?" data-hi="क्या आपके पास कोई आइडिया है?">HAVE AN IDEA?</span>
+   <h2 data-en="Let's Build Something Meaningful." data-hi="आइए, कुछ उपयोगी और शानदार बनाते हैं।">Let's Build Something Meaningful.</h2>
+   <p data-en="Tell us what you want to build. We will understand your requirements and discuss a suitable solution." data-hi="आप क्या बनवाना चाहते हैं, हमें बताइए। हम आपकी जरूरत समझकर सही समाधान पर चर्चा करेंगे।">Tell us what you want to build. We will understand your requirements and discuss a suitable solution.</p>
+   <a href="#contact" class="btn btn-primary" data-en="Tell Us Your Idea →" data-hi="अपना आइडिया बताएं →">Tell Us Your Idea →</a>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="section-head">
+   <span class="kicker" data-en="GET IN TOUCH" data-hi="हमसे संपर्क करें">GET IN TOUCH</span>
+   <h2 data-en="Let's Discuss Your Project" data-hi="अपने प्रोजेक्ट पर बात करें">Let's Discuss Your Project</h2>
+   <p data-en="Share a few details and start a conversation with KRISHNA TECH STUDIO." data-hi="कुछ जरूरी जानकारी साझा करें और KRISHNA TECH STUDIO से बातचीत शुरू करें।">Share a few details and start a conversation with KRISHNA TECH STUDIO.</p>
+  </div>
+  <div class="contact-grid">
+   <div class="contact-info">
+    <h3 data-en="Tell us what you have in mind." data-hi="आप क्या बनवाना चाहते हैं, हमें बताएं।">Tell us what you have in mind.</h3>
+    <p data-en="Whether you need a website, business software, mobile app or AI solution, we would be happy to understand your requirements." data-hi="वेबसाइट, बिजनेस सॉफ्टवेयर, मोबाइल ऐप या AI समाधान चाहिए, तो हम आपकी जरूरत समझना चाहेंगे।">Whether you need a website, business software, mobile app or AI solution, we would be happy to understand your requirements.</p>
+    <div class="contact-detail"><span data-en="Business" data-hi="बिजनेस">Business</span>KRISHNA TECH STUDIO</div>
+    <div class="contact-detail"><span data-en="Email" data-hi="ईमेल">Email</span>techstudiokrishna@gmail.com</div>
+    <div class="contact-detail"><span data-en="Tagline" data-hi="टैगलाइन">Tagline</span>Turning Ideas Into Digital Reality.</div>
+   </div>
+   <form class="contact-form" id="contactForm">
+    <div class="form-row">
+     <div class="field"><label for="name" data-en="Your Name *" data-hi="आपका नाम *">Your Name *</label><input id="name" required placeholder="Your name"></div>
+     <div class="field"><label for="phone" data-en="Phone / WhatsApp *" data-hi="फोन / WhatsApp *">Phone / WhatsApp *</label><input id="phone" required type="tel" placeholder="Your number"></div>
+    </div>
+    <div class="field"><label for="email" data-en="Email (Optional)" data-hi="ईमेल (वैकल्पिक)">Email (Optional)</label><input id="email" type="email" placeholder="you@example.com"></div>
+    <div class="field">
+     <label for="service" data-en="What do you need? *" data-hi="आपको क्या बनवाना है? *">What do you need? *</label>
+     <select id="service" required>
+      <option value="">Select a service</option>
+      <option>Website Development</option><option>Custom Software</option>
+      <option>Mobile Application</option><option>E-commerce Website</option>
+      <option>AI Solutions</option><option>AI Images & Videos</option>
+      <option>Other</option>
+     </select>
+    </div>
+    <div class="field"><label for="details" data-en="Project Details *" data-hi="प्रोजेक्ट की जानकारी *">Project Details *</label><textarea id="details" required placeholder="Tell us briefly about your project..."></textarea></div>
+    <button class="btn btn-primary" type="submit" data-en="Send Enquiry by Email →" data-hi="ईमेल से इंक्वायरी भेजें →">Send Enquiry by Email →</button>
+    <p style="font-size:11px;color:#9ba9bf;margin-top:12px" data-en="Your email app will open with your enquiry details. Review and send it from there." data-hi="आपकी जानकारी के साथ ईमेल ऐप खुलेगा। वहाँ जानकारी देखकर ईमेल भेज दें।">Your email app will open with your enquiry details. Review and send it from there.</p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-row">
+  <div>
+   <div class="brand-name">KRISHNA TECH STUDIO</div>
+   <p>Turning Ideas Into Digital Reality.</p>
+  </div>
+  <div class="footer-links">
+   <a href="#home" data-en="Home" data-hi="होम">Home</a>
+   <a href="#services" data-en="Services" data-hi="सेवाएँ">Services</a>
+   <a href="#portfolio" data-en="Portfolio" data-hi="पोर्टफोलियो">Portfolio</a>
+   <a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a>
+  </div>
+  <p>© <span id="year"></span> KRISHNA TECH STUDIO</p>
+ </div>
+</footer>
+
+<script>
+const languageBtn=document.getElementById("languageBtn");
+let currentLanguage="en";
+
+languageBtn.addEventListener("click",()=>{
+ currentLanguage=currentLanguage==="en"?"hi":"en";
+ document.documentElement.lang=currentLanguage;
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.textContent=el.dataset[currentLanguage];
+ });
+ languageBtn.textContent=currentLanguage==="en"?"हिन्दी":"English";
+});
+
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+menuBtn.addEventListener("click",()=>{
+ navLinks.classList.toggle("open");
+ menuBtn.textContent=navLinks.classList.contains("open")?"✕":"☰";
+});
+navLinks.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  navLinks.classList.remove("open");
+  menuBtn.textContent="☰";
+ });
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const name=document.getElementById("name").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const service=document.getElementById("service").value;
+ const details=document.getElementById("details").value.trim();
+
+ const subject=encodeURIComponent("New Project Enquiry - KRISHNA TECH STUDIO");
+ const body=encodeURIComponent(
+  "New Project Enquiry\n\n"+
+  "Name: "+name+"\n"+
+  "Phone / WhatsApp: "+phone+"\n"+
+  "Email: "+email+"\n"+
+  "Service: "+service+"\n\n"+
+  "Project Details:\n"+details
+ );
+ window.location.href="mailto:techstudiokrishna@gmail.com?subject="+subject+"&body="+body;
+});
+</script>
+</body>
+</html>
