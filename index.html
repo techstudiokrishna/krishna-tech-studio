@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -45,9 +44,8 @@ header{
 .brand{display:flex;align-items:center;gap:12px}
 .brand-mark{
   width:44px;height:44px;border-radius:50%;
-  display:grid;place-items:center;
+  display:block;object-fit:contain;flex-shrink:0;
   border:2px solid var(--gold);
-  color:var(--gold);font-size:23px;font-weight:900;
   box-shadow:0 0 18px rgba(232,196,119,.18);
 }
 .brand-name{font-size:15px;font-weight:800;letter-spacing:1.1px}
@@ -116,8 +114,10 @@ h1{font-size:clamp(39px,5.4vw,67px);line-height:1.12;margin:23px 0}
   background:radial-gradient(circle,#20385b,#0b1223);
   box-shadow:0 0 50px rgba(85,145,255,.25),inset 0 0 35px rgba(232,196,119,.08);
 }
-.visual-center strong{font-size:55px;color:var(--gold);line-height:1}
-.visual-center span{font-size:10px;letter-spacing:2px}
+.visual-center img{
+  width:100%;height:100%;object-fit:contain;
+  border-radius:50%;display:block;
+}
 .float-tag{
   position:absolute;z-index:3;background:#172640;
   border:1px solid var(--line);border-radius:12px;
@@ -259,12 +259,11 @@ footer p{font-size:12px;color:var(--muted)}
 }
 </style>
 </head>
-
 <body>
 <header>
   <div class="container nav">
     <a class="brand" href="#home" aria-label="KRISHNA TECH STUDIO Home">
-      <div class="brand-mark">K</div>
+      <img class="brand-mark" src="KRISHNA_TECH_STUDIO_Circular_Logo_HD.png" alt="KRISHNA TECH STUDIO Logo">
       <div>
         <div class="brand-name">KRISHNA TECH STUDIO</div>
         <div class="brand-sub">DIGITAL INNOVATION</div>
@@ -297,7 +296,7 @@ footer p{font-size:12px;color:var(--muted)}
     <span class="gradient-text" data-en="Digital Reality." data-hi="डिजिटल हकीकत में।">Digital Reality.</span>
    </h1>
    <p class="hero-copy" data-en="We create modern websites, custom business software, mobile applications and AI-powered digital solutions that help businesses move forward." data-hi="हम आधुनिक वेबसाइट, कस्टम बिजनेस सॉफ्टवेयर, मोबाइल एप्लिकेशन और AI आधारित डिजिटल समाधान बनाते हैं, जो आपके बिजनेस को आगे बढ़ाने में मदद करते हैं।">
-   We create modern websites, custom business software, mobile applications and AI-powered digital solutions that help businesses move forward.
+    We create modern websites, custom business software, mobile applications and AI-powered digital solutions that help businesses move forward.
    </p>
    <div class="hero-buttons">
     <a class="btn btn-primary" href="#contact" data-en="Start Your Project →" data-hi="अपना प्रोजेक्ट शुरू करें →">Start Your Project →</a>
@@ -312,7 +311,7 @@ footer p{font-size:12px;color:var(--muted)}
    <div class="float-tag tag-three">✧ AI Solutions</div>
    <div class="float-tag tag-four">▣ Mobile Apps</div>
    <div class="visual-center">
-    <div><strong>K</strong><br><span>TECH STUDIO</span></div>
+    <img src="KRISHNA_TECH_STUDIO_Circular_Logo_HD.png" alt="KRISHNA TECH STUDIO">
    </div>
   </div>
  </div>
@@ -405,7 +404,6 @@ footer p{font-size:12px;color:var(--muted)}
   </div>
  </div>
 </section>
-
 <section id="portfolio">
  <div class="container">
   <div class="section-head">
@@ -495,7 +493,8 @@ footer p{font-size:12px;color:var(--muted)}
     <h3 data-en="Tell us what you have in mind." data-hi="आप क्या बनवाना चाहते हैं, हमें बताएं।">Tell us what you have in mind.</h3>
     <p data-en="Whether you need a website, business software, mobile app or AI solution, we would be happy to understand your requirements." data-hi="वेबसाइट, बिजनेस सॉफ्टवेयर, मोबाइल ऐप या AI समाधान चाहिए, तो हम आपकी जरूरत समझना चाहेंगे।">Whether you need a website, business software, mobile app or AI solution, we would be happy to understand your requirements.</p>
     <div class="contact-detail"><span data-en="Business" data-hi="बिजनेस">Business</span>KRISHNA TECH STUDIO</div>
-    <div class="contact-detail"><span data-en="Email" data-hi="ईमेल">Email</span>techstudiokrishna@gmail.com</div>
+    <div class="contact-detail"><span data-en="Phone / WhatsApp" data-hi="फोन / व्हाट्सऐप">Phone / WhatsApp</span><a href="https://wa.me/918646021000" target="_blank" rel="noopener">+91 8646021000</a></div>
+    <div class="contact-detail"><span data-en="Email" data-hi="ईमेल">Email</span><a href="mailto:techstudiokrishna@gmail.com">techstudiokrishna@gmail.com</a></div>
     <div class="contact-detail"><span data-en="Tagline" data-hi="टैगलाइन">Tagline</span>Turning Ideas Into Digital Reality.</div>
    </div>
    <form class="contact-form" id="contactForm">
@@ -507,16 +506,22 @@ footer p{font-size:12px;color:var(--muted)}
     <div class="field">
      <label for="service" data-en="What do you need? *" data-hi="आपको क्या बनवाना है? *">What do you need? *</label>
      <select id="service" required>
-      <option value="">Select a service</option>
-      <option>Website Development</option><option>Custom Software</option>
-      <option>Mobile Application</option><option>E-commerce Website</option>
-      <option>AI Solutions</option><option>AI Images & Videos</option>
-      <option>Other</option>
-     </select>
+       <option value="" data-en="Select a service" data-hi="सेवा चुनें">Select a service</option>
+       <option value="Website Development" data-en="Website Development" data-hi="वेबसाइट डेवलपमेंट">Website Development</option>
+       <option value="Custom Software Development" data-en="Custom Software Development" data-hi="कस्टम सॉफ्टवेयर डेवलपमेंट">Custom Software Development</option>
+       <option value="Mobile Applications" data-en="Mobile Applications" data-hi="मोबाइल एप्लिकेशन">Mobile Applications</option>
+       <option value="E-commerce Websites" data-en="E-commerce Websites" data-hi="ई-कॉमर्स वेबसाइट">E-commerce Websites</option>
+       <option value="AI Solutions & Automation" data-en="AI Solutions & Automation" data-hi="AI समाधान और ऑटोमेशन">AI Solutions & Automation</option>
+       <option value="AI Images & Videos" data-en="AI Images & Videos" data-hi="AI इमेज और वीडियो">AI Images & Videos</option>
+       <option value="Prompt Engineering" data-en="Prompt Engineering" data-hi="प्रॉम्प्ट इंजीनियरिंग">Prompt Engineering</option>
+       <option value="Digital Business Solutions" data-en="Digital Business Solutions" data-hi="डिजिटल बिजनेस समाधान">Digital Business Solutions</option>
+       <option value="Digital Marketing & Growth" data-en="Digital Marketing & Growth" data-hi="डिजिटल मार्केटिंग और ग्रोथ">Digital Marketing & Growth</option>
+       <option value="Other" data-en="Other" data-hi="अन्य">Other</option>
+      </select>
     </div>
     <div class="field"><label for="details" data-en="Project Details *" data-hi="प्रोजेक्ट की जानकारी *">Project Details *</label><textarea id="details" required placeholder="Tell us briefly about your project..."></textarea></div>
-    <button class="btn btn-primary" type="submit" data-en="Send Enquiry by Email →" data-hi="ईमेल से इंक्वायरी भेजें →">Send Enquiry by Email →</button>
-    <p style="font-size:11px;color:#9ba9bf;margin-top:12px" data-en="Your email app will open with your enquiry details. Review and send it from there." data-hi="आपकी जानकारी के साथ ईमेल ऐप खुलेगा। वहाँ जानकारी देखकर ईमेल भेज दें।">Your email app will open with your enquiry details. Review and send it from there.</p>
+    <button class="btn btn-primary" type="submit" data-en="Send Enquiry on WhatsApp →" data-hi="WhatsApp पर इंक्वायरी भेजें →">Send Enquiry on WhatsApp →</button>
+    <p style="font-size:11px;color:#9ba9bf;margin-top:12px" data-en="Your enquiry details will open in WhatsApp. Review the message and press Send." data-hi="आपकी इंक्वायरी की जानकारी WhatsApp में खुलेगी। मैसेज देखकर Send दबाएँ।">Your enquiry details will open in WhatsApp. Review the message and press Send.</p>
    </form>
   </div>
  </div>
@@ -575,16 +580,15 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
  const service=document.getElementById("service").value;
  const details=document.getElementById("details").value.trim();
 
- const subject=encodeURIComponent("New Project Enquiry - KRISHNA TECH STUDIO");
- const body=encodeURIComponent(
-  "New Project Enquiry\n\n"+
-  "Name: "+name+"\n"+
-  "Phone / WhatsApp: "+phone+"\n"+
-  "Email: "+email+"\n"+
-  "Service: "+service+"\n\n"+
-  "Project Details:\n"+details
- );
- window.location.href="mailto:techstudiokrishna@gmail.com?subject="+subject+"&body="+body;
+ const message=
+  "New Project Enquiry - KRISHNA TECH STUDIO\\n\\n"+
+  "Name: "+name+"\\n"+
+  "Phone / WhatsApp: "+phone+"\\n"+
+  "Email: "+(email || "Not provided")+"\\n"+
+  "Service: "+service+"\\n\\n"+
+  "Project Details:\\n"+details;
+ const whatsappURL="https://wa.me/918646021000?text="+encodeURIComponent(message);
+ window.open(whatsappURL,"_blank","noopener,noreferrer");
 });
 </script>
 </body>
