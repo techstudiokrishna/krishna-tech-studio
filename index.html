@@ -168,23 +168,52 @@ h2{font-size:clamp(29px,4vw,43px);line-height:1.2;margin:12px 0}
   overflow:hidden;background:var(--panel);
 }
 .project-art{
-  height:205px;display:grid;place-items:center;position:relative;
-  background:radial-gradient(circle at 50% 30%,#25436d,#111a2c 70%);
-  overflow:hidden;
+  height:245px;display:flex;align-items:center;justify-content:center;
+  position:relative;padding:18px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 15%,#24446f 0%,#14233c 48%,#0b1425 100%);
 }
 .project-art:before{
-  content:"";position:absolute;width:220px;height:220px;
-  border:1px solid rgba(126,180,255,.3);border-radius:50%;
+  content:"";position:absolute;width:300px;height:300px;
+  border:1px solid rgba(126,180,255,.18);border-radius:50%;
 }
-.mock-window{
-  position:relative;z-index:1;width:72%;padding:13px;
-  border:1px solid rgba(255,255,255,.2);border-radius:10px;
-  background:rgba(7,13,25,.86);box-shadow:0 15px 30px rgba(0,0,0,.3);
+.project-screen{
+  position:relative;z-index:1;width:100%;max-width:540px;min-height:184px;
+  border:1px solid rgba(174,198,232,.3);border-radius:12px;overflow:hidden;
+  background:#f6f8fc;color:#17243a;box-shadow:0 16px 34px rgba(0,0,0,.35);
+  font-family:Arial,Helvetica,sans-serif;
 }
-.mock-top{height:7px;width:50%;background:#5a9dff;border-radius:5px;margin-bottom:13px}
-.mock-row{display:flex;gap:7px;margin:8px 0}
-.mock-box{height:36px;flex:1;background:#1d3455;border-radius:5px}
-.mock-line{height:7px;width:75%;background:#314766;border-radius:5px;margin:8px 0}
+.screen-topbar{height:25px;background:#101b30;color:#eaf1ff;display:flex;align-items:center;gap:5px;padding:0 10px;font-size:8px;letter-spacing:.3px}
+.screen-dot{width:5px;height:5px;border-radius:50%;background:#e8c477}
+.screen-brand{margin-left:5px;font-weight:800;letter-spacing:.7px}
+.vyon-layout{display:grid;grid-template-columns:72px 1fr;min-height:160px}
+.vyon-side{background:#15243b;padding:11px 7px;color:#b9c9e2;font-size:7px;display:grid;align-content:start;gap:10px}
+.vyon-side b{color:#fff;font-size:8px;margin-bottom:4px}
+.vyon-main{padding:12px;background:#f4f7fb}
+.vyon-heading{font-size:11px;font-weight:800;color:#17243a;margin-bottom:8px}
+.vyon-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.vyon-kpi{background:#fff;border:1px solid #e0e7f0;border-radius:6px;padding:7px}
+.vyon-kpi small{display:block;color:#718096;font-size:6px}
+.vyon-kpi strong{display:block;font-size:11px;color:#1d3557;margin-top:3px}
+.vyon-table{margin-top:8px;background:#fff;border:1px solid #e0e7f0;border-radius:6px;padding:7px}
+.vyon-table-head{font-size:7px;font-weight:700;color:#44546a;border-bottom:1px solid #e6ebf2;padding-bottom:5px}
+.vyon-table-row{height:10px;border-bottom:1px solid #edf1f6;margin-top:5px;background:linear-gradient(90deg,#d8e2ef 0 24%,transparent 24% 29%,#e6edf5 29% 54%,transparent 54% 59%,#d8e2ef 59% 75%,transparent 75%)}
+.demo-browser{background:#fff;min-height:184px}
+.demo-nav{height:30px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8edf3;font-size:8px;color:#25344b}
+.demo-nav b{font-size:10px;color:#14233c}
+.demo-links{color:#66758a;font-size:7px;letter-spacing:.2px}
+.demo-hero{padding:20px 18px;min-height:110px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(115deg,#eaf2fb,#f9fbfe)}
+.demo-hero h4{font-size:15px;line-height:1.15;color:#1b3555;margin-bottom:6px}
+.demo-hero p{font-size:7px;color:#66758a;max-width:210px}
+.demo-cta{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:4px;background:#245b91;color:#fff;font-size:7px;font-weight:700}
+.demo-art{width:34%;height:72px;border-radius:8px;background:linear-gradient(140deg,#9bb8d7,#365d85);display:grid;place-items:center;color:#fff;font-size:25px;flex-shrink:0}
+.demo-strip{display:flex;gap:6px;padding:9px 13px;background:#fff}
+.demo-strip span{height:19px;flex:1;border-radius:4px;background:#edf2f7}
+.restaurant-screen .demo-hero{background:linear-gradient(115deg,#fff4e8,#f8e1c9)}
+.restaurant-screen .demo-art{background:linear-gradient(140deg,#d88b4b,#743b25)}
+.restaurant-screen .demo-cta{background:#9a4e2e}
+.hotel-screen .demo-hero{background:linear-gradient(115deg,#e8f0ed,#c9d9d2)}
+.hotel-screen .demo-art{background:linear-gradient(140deg,#88a99b,#355d50)}
+.hotel-screen .demo-cta{background:#426e5d}
 .project-info{padding:23px}
 .project-info h3{font-size:19px;margin-bottom:7px}
 .project-info p{font-size:13px;color:var(--muted)}
@@ -259,6 +288,7 @@ footer p{font-size:12px;color:var(--muted)}
 }
 </style>
 </head>
+
 <body>
 <header>
   <div class="container nav">
@@ -296,7 +326,7 @@ footer p{font-size:12px;color:var(--muted)}
     <span class="gradient-text" data-en="Digital Reality." data-hi="डिजिटल हकीकत में।">Digital Reality.</span>
    </h1>
    <p class="hero-copy" data-en="We create modern websites, custom business software, mobile applications and AI-powered digital solutions that help businesses move forward." data-hi="हम आधुनिक वेबसाइट, कस्टम बिजनेस सॉफ्टवेयर, मोबाइल एप्लिकेशन और AI आधारित डिजिटल समाधान बनाते हैं, जो आपके बिजनेस को आगे बढ़ाने में मदद करते हैं।">
-    We create modern websites, custom business software, mobile applications and AI-powered digital solutions that help businesses move forward.
+   We create modern websites, custom business software, mobile applications and AI-powered digital solutions that help businesses move forward.
    </p>
    <div class="hero-buttons">
     <a class="btn btn-primary" href="#contact" data-en="Start Your Project →" data-hi="अपना प्रोजेक्ट शुरू करें →">Start Your Project →</a>
@@ -311,8 +341,8 @@ footer p{font-size:12px;color:var(--muted)}
    <div class="float-tag tag-three">✧ AI Solutions</div>
    <div class="float-tag tag-four">▣ Mobile Apps</div>
    <div class="visual-center">
-    <img src="KRISHNA_TECH_STUDIO_Circular_Logo_HD.png" alt="KRISHNA TECH STUDIO">
-   </div>
+     <img src="KRISHNA_TECH_STUDIO_Circular_Logo_HD.png" alt="KRISHNA TECH STUDIO">
+    </div>
   </div>
  </div>
 </section>
@@ -404,6 +434,7 @@ footer p{font-size:12px;color:var(--muted)}
   </div>
  </div>
 </section>
+
 <section id="portfolio">
  <div class="container">
   <div class="section-head">
@@ -414,40 +445,64 @@ footer p{font-size:12px;color:var(--muted)}
   <div class="portfolio-grid">
    <article class="project">
     <div class="project-art">
-     <div class="mock-window"><div class="mock-top"></div><div class="mock-row"><div class="mock-box"></div><div class="mock-box"></div><div class="mock-box"></div></div><div class="mock-line"></div><div class="mock-line"></div></div>
+     <div class="project-screen">
+      <div class="screen-topbar"><span class="screen-dot"></span><span class="screen-dot"></span><span class="screen-dot"></span><span class="screen-brand">VYON PRO · BUSINESS DASHBOARD</span></div>
+      <div class="vyon-layout">
+       <aside class="vyon-side"><b>VYON PRO</b><span>▦ Dashboard</span><span>＋ Stock In</span><span>↗ Stock Out</span><span>▤ Invoices</span><span>◷ Reports</span></aside>
+       <div class="vyon-main"><div class="vyon-heading">Business Overview</div><div class="vyon-kpis"><div class="vyon-kpi"><small>Total Products</small><strong>128</strong></div><div class="vyon-kpi"><small>Stock Items</small><strong>846</strong></div><div class="vyon-kpi"><small>Invoices</small><strong>56</strong></div></div><div class="vyon-table"><div class="vyon-table-head">Recent Stock Activity</div><div class="vyon-table-row"></div><div class="vyon-table-row"></div><div class="vyon-table-row"></div></div></div>
+      </div>
+     </div>
     </div>
     <div class="project-info">
      <span class="project-label real">REAL PROJECT</span>
      <h3>VYON PRO</h3>
-     <p data-en="A business stock and billing management software concept with inventory workflows, invoices, customer management and owner controls." data-hi="बिजनेस स्टॉक और बिलिंग मैनेजमेंट सॉफ्टवेयर, जिसमें इन्वेंटरी वर्कफ्लो, इनवॉइस, कस्टमर मैनेजमेंट और ओनर कंट्रोल शामिल हैं।">A business stock and billing management software concept with inventory workflows, invoices, customer management and owner controls.</p>
+     <p data-en="A real business stock and billing management software built with inventory workflows, invoices, customer management and owner controls." data-hi="इन्वेंटरी वर्कफ्लो, इनवॉइस, कस्टमर मैनेजमेंट और ओनर कंट्रोल वाला वास्तविक बिजनेस स्टॉक और बिलिंग मैनेजमेंट सॉफ्टवेयर।">A real business stock and billing management software built with inventory workflows, invoices, customer management and owner controls.</p>
      <div class="project-tags"><span>Stock In / Out</span><span>GST Billing</span><span>Invoices</span><span>Dashboard</span></div>
     </div>
    </article>
    <article class="project">
-    <div class="project-art"><div class="mock-window"><div class="mock-top"></div><div class="mock-row"><div class="mock-box"></div><div class="mock-box"></div></div><div class="mock-line"></div><div class="mock-line"></div></div></div>
+    <div class="project-art">
+     <div class="project-screen demo-browser">
+      <div class="demo-nav"><b>✚ CARE HOSPITAL</b><span class="demo-links">HOME　 ABOUT　 DOCTORS　 CONTACT</span></div>
+      <div class="demo-hero"><div><h4>Care That Puts You First</h4><p>Compassionate care, experienced specialists and modern facilities for your family.</p><span class="demo-cta">EXPLORE SERVICES</span></div><div class="demo-art">✚</div></div>
+      <div class="demo-strip"><span></span><span></span><span></span></div>
+     </div>
+    </div>
     <div class="project-info">
      <span class="project-label">DEMO CONCEPT</span>
-     <h3 data-en="Hospital Website Concept" data-hi="हॉस्पिटल वेबसाइट डेमो">Hospital Website Concept</h3>
-     <p data-en="A proposed hospital website layout to present departments, services, doctors and appointment enquiries." data-hi="डिपार्टमेंट, सेवाएँ, डॉक्टर और अपॉइंटमेंट इंक्वायरी दिखाने के लिए हॉस्पिटल वेबसाइट का प्रस्तावित डिजाइन।">A proposed hospital website layout to present departments, services, doctors and appointment enquiries.</p>
-     <div class="project-tags"><span>Website</span><span>Responsive Design</span><span>Enquiry</span></div>
+     <h3 data-en="Hospital Website Demo" data-hi="हॉस्पिटल वेबसाइट डेमो">Hospital Website Demo</h3>
+     <p data-en="A visual website concept showing a hospital homepage, care services, specialist sections and appointment call-to-action." data-hi="हॉस्पिटल होमपेज, स्वास्थ्य सेवाओं, विशेषज्ञ सेक्शन और अपॉइंटमेंट विकल्प वाला वेबसाइट डेमो।">A visual website concept showing a hospital homepage, care services, specialist sections and appointment call-to-action.</p>
+     <div class="project-tags"><span>Homepage</span><span>Departments</span><span>Appointments</span></div>
     </div>
    </article>
    <article class="project">
-    <div class="project-art"><div class="mock-window"><div class="mock-top"></div><div class="mock-row"><div class="mock-box"></div><div class="mock-box"></div><div class="mock-box"></div></div><div class="mock-line"></div><div class="mock-line"></div></div></div>
+    <div class="project-art">
+     <div class="project-screen demo-browser restaurant-screen">
+      <div class="demo-nav"><b>✦ THE URBAN PLATE</b><span class="demo-links">HOME　 MENU　 OUR STORY　 CONTACT</span></div>
+      <div class="demo-hero"><div><h4>Good Food.<br>Good Moments.</h4><p>Fresh flavours and memorable dining, made for sharing.</p><span class="demo-cta">VIEW OUR MENU</span></div><div class="demo-art">♨</div></div>
+      <div class="demo-strip"><span></span><span></span><span></span></div>
+     </div>
+    </div>
     <div class="project-info">
      <span class="project-label">DEMO CONCEPT</span>
-     <h3 data-en="Restaurant Website Concept" data-hi="रेस्टोरेंट वेबसाइट डेमो">Restaurant Website Concept</h3>
-     <p data-en="A sample restaurant website concept featuring a menu, food presentation, location and customer enquiries." data-hi="मेन्यू, फूड प्रेजेंटेशन, लोकेशन और ग्राहक इंक्वायरी वाला रेस्टोरेंट वेबसाइट डेमो।">A sample restaurant website concept featuring a menu, food presentation, location and customer enquiries.</p>
-     <div class="project-tags"><span>Menu</span><span>Gallery</span><span>Contact</span></div>
+     <h3 data-en="Restaurant Website Demo" data-hi="रेस्टोरेंट वेबसाइट डेमो">Restaurant Website Demo</h3>
+     <p data-en="A sample restaurant homepage with a menu highlight, food presentation, brand story and reservation enquiry prompt." data-hi="मेन्यू, फूड प्रेजेंटेशन, ब्रांड स्टोरी और टेबल बुकिंग इंक्वायरी वाला रेस्टोरेंट वेबसाइट डेमो।">A sample restaurant homepage with a menu highlight, food presentation, brand story and reservation enquiry prompt.</p>
+     <div class="project-tags"><span>Menu</span><span>Food Gallery</span><span>Reservations</span></div>
     </div>
    </article>
    <article class="project">
-    <div class="project-art"><div class="mock-window"><div class="mock-top"></div><div class="mock-row"><div class="mock-box"></div><div class="mock-box"></div></div><div class="mock-line"></div><div class="mock-line"></div></div></div>
+    <div class="project-art">
+     <div class="project-screen demo-browser hotel-screen">
+      <div class="demo-nav"><b>◈ GRAND HORIZON</b><span class="demo-links">STAY　 ROOMS　 AMENITIES　 CONTACT</span></div>
+      <div class="demo-hero"><div><h4>Your Stay,<br>Made Special.</h4><p>Relax, unwind and enjoy a comfortable stay with thoughtful hospitality.</p><span class="demo-cta">EXPLORE ROOMS</span></div><div class="demo-art">⌂</div></div>
+      <div class="demo-strip"><span></span><span></span><span></span></div>
+     </div>
+    </div>
     <div class="project-info">
      <span class="project-label">DEMO CONCEPT</span>
-     <h3 data-en="Hotel Website Concept" data-hi="होटल वेबसाइट डेमो">Hotel Website Concept</h3>
-     <p data-en="A proposed hotel website design to present rooms, facilities, photographs and booking enquiries." data-hi="कमरे, सुविधाएँ, फोटो और बुकिंग इंक्वायरी दिखाने के लिए होटल वेबसाइट का प्रस्तावित डिजाइन।">A proposed hotel website design to present rooms, facilities, photographs and booking enquiries.</p>
-     <div class="project-tags"><span>Rooms</span><span>Gallery</span><span>Enquiry</span></div>
+     <h3 data-en="Hotel Website Demo" data-hi="होटल वेबसाइट डेमो">Hotel Website Demo</h3>
+     <p data-en="A hotel homepage concept featuring room highlights, amenities, guest experience and a booking enquiry call-to-action." data-hi="कमरों, सुविधाओं, अतिथि अनुभव और बुकिंग इंक्वायरी विकल्प वाला होटल वेबसाइट डेमो।">A hotel homepage concept featuring room highlights, amenities, guest experience and a booking enquiry call-to-action.</p>
+     <div class="project-tags"><span>Rooms</span><span>Amenities</span><span>Booking Enquiry</span></div>
     </div>
    </article>
   </div>
@@ -493,9 +548,9 @@ footer p{font-size:12px;color:var(--muted)}
     <h3 data-en="Tell us what you have in mind." data-hi="आप क्या बनवाना चाहते हैं, हमें बताएं।">Tell us what you have in mind.</h3>
     <p data-en="Whether you need a website, business software, mobile app or AI solution, we would be happy to understand your requirements." data-hi="वेबसाइट, बिजनेस सॉफ्टवेयर, मोबाइल ऐप या AI समाधान चाहिए, तो हम आपकी जरूरत समझना चाहेंगे।">Whether you need a website, business software, mobile app or AI solution, we would be happy to understand your requirements.</p>
     <div class="contact-detail"><span data-en="Business" data-hi="बिजनेस">Business</span>KRISHNA TECH STUDIO</div>
-    <div class="contact-detail"><span data-en="Phone / WhatsApp" data-hi="फोन / व्हाट्सऐप">Phone / WhatsApp</span><a href="https://wa.me/918646021000" target="_blank" rel="noopener">+91 8646021000</a></div>
-    <div class="contact-detail"><span data-en="Email" data-hi="ईमेल">Email</span><a href="mailto:techstudiokrishna@gmail.com">techstudiokrishna@gmail.com</a></div>
-    <div class="contact-detail"><span data-en="Tagline" data-hi="टैगलाइन">Tagline</span>Turning Ideas Into Digital Reality.</div>
+     <div class="contact-detail"><span data-en="Phone / WhatsApp" data-hi="फोन / व्हाट्सऐप">Phone / WhatsApp</span><a href="https://wa.me/918646021000" target="_blank" rel="noopener">+91 8646021000</a></div>
+     <div class="contact-detail"><span data-en="Email" data-hi="ईमेल">Email</span><a href="mailto:techstudiokrishna@gmail.com">techstudiokrishna@gmail.com</a></div>
+     <div class="contact-detail"><span data-en="Tagline" data-hi="टैगलाइन">Tagline</span>Turning Ideas Into Digital Reality.</div>
    </div>
    <form class="contact-form" id="contactForm">
     <div class="form-row">
@@ -521,7 +576,7 @@ footer p{font-size:12px;color:var(--muted)}
     </div>
     <div class="field"><label for="details" data-en="Project Details *" data-hi="प्रोजेक्ट की जानकारी *">Project Details *</label><textarea id="details" required placeholder="Tell us briefly about your project..."></textarea></div>
     <button class="btn btn-primary" type="submit" data-en="Send Enquiry on WhatsApp →" data-hi="WhatsApp पर इंक्वायरी भेजें →">Send Enquiry on WhatsApp →</button>
-    <p style="font-size:11px;color:#9ba9bf;margin-top:12px" data-en="Your enquiry details will open in WhatsApp. Review the message and press Send." data-hi="आपकी इंक्वायरी की जानकारी WhatsApp में खुलेगी। मैसेज देखकर Send दबाएँ।">Your enquiry details will open in WhatsApp. Review the message and press Send.</p>
+     <p style="font-size:11px;color:#9ba9bf;margin-top:12px" data-en="Your enquiry details will open in WhatsApp. Review the message and press Send." data-hi="आपकी इंक्वायरी की जानकारी WhatsApp में खुलेगी। मैसेज देखकर Send दबाएँ।">Your enquiry details will open in WhatsApp. Review the message and press Send.</p>
    </form>
   </div>
  </div>
